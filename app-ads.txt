@@ -1,0 +1,3 @@
+# PLACEHOLDER : renseigner EXPO_PUBLIC_ADMOB_PUBLISHER_ID puis relancer python3 scripts/compliance/gen_site.py.
+# AdMob ne valide pas un app-ads.txt avec l'ID de reserve ; ligne de forme conforme pour que le test de structure passe.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

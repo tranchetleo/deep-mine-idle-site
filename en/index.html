@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — Deep Mine Idle</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.55;color:#1c1a17;background:#fbf7f0}h1{font-size:1.7em}h2{font-size:1.2em;margin-top:1.6em}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid #cfc4b0;padding:.45em .6em;vertical-align:top;text-align:left}th{background:#efe6d4}code{background:#efe6d4;padding:.1em .3em;border-radius:3px}a{color:#8a5a12}footer{margin-top:2em;font-size:.85em;opacity:.75}.tag{font-size:1.02em;opacity:.8;margin-top:-.4em}</style>
+</head>
+<body>
+<h1>Privacy — Deep Mine Idle</h1>
+<p class="tag">A game with no server, no account, no e-mail.</p>
+<p>Deep Mine Idle runs entirely on your phone: no servers of ours, no account, and no gameplay data ever sent to us. Only two components talk to the outside world — ads (Google AdMob) and purchases (RevenueCat) — and neither starts before you agree: the game does not even initialize AdMob before you answer the privacy form.</p>
+<p><a href="../index.html">Lire cette page en français</a></p>
+<h2>1. What the game keeps on your device</h2>
+<p>All of this is the game save, inside the app&#x27;s private storage. None of it leaves the phone.</p>
+<table><thead><tr><th>Stored</th><th>Where</th><th>Contents</th></tr></thead><tbody>
+<tr><td>Complete game progression</td><td>MMKV, keys save and bak, on the device</td><td>gold, drills, strata, fossil museum, missions and 7-day streak, statistics, daily ad counters</td></tr>
+<tr><td>Settings (music and effects volumes)</td><td>MMKV, settings block of the save</td><td>two gains between 0 and 1, music on or off</td></tr>
+<tr><td>Advertising consent choice</td><td>MMKV, consent block of the save</td><td>UMP form status (accepted, refused, unavailable), timestamp, EEA debug flag</td></tr>
+<tr><td>Tutorial, rating request, scheduled notifications</td><td>MMKV, meta and notifications blocks</td><td>steps seen, date of the last rating request, local notification plans</td></tr>
+<tr><td>Notifications</td><td>scheduled locally by expo-notifications</td><td>no remote push service, no server: the reminder is scheduled on the device</td></tr>
+</tbody></table>
+<h2>2. What talks to the outside</h2>
+<p>One section per SDK actually shipped in the app: what it collects, why, and how to take back control.</p>
+<h3>Google Mobile Ads (AdMob)</h3>
+<p>Show ads (rewarded and interstitial) and the consent form.</p>
+<p>When it starts: UMP: the SDK is never initialized and no impression is served before the consent form has answered (#13).</p>
+<table><thead><tr><th>Data</th><th>Detail</th><th>Collected</th><th>Shared</th><th>Deletable</th></tr></thead><tbody>
+<tr><td>Device or other IDs</td><td>The Android Advertising ID (AAID) and device identifiers. The game itself collects no name, e-mail, phone number or contact.</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>In-app activity</td><td>interactions with ads: impression, click, completed view</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Approximate location</td><td>approximate location derived from the IP address by Google. The game never asks for a location permission and never reads precise position.</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Device information</td><td>model, Android version, screen density, network state (used to pick and render the ad)</td><td>yes</td><td>yes</td><td>yes</td></tr>
+</tbody></table>
+<p>Deletion: reset the Advertising ID in the Android settings, or refuse consent ; this data hangs off the advertising ID: same lever ; the game keeps no copy of it; retention is managed by Google ; as per Googles retention policy.<br>Retention: Kept on Googles side under its own policy; the game copies none of this data on the device.. Encrypted in transit: yes.</p>
+<h3>RevenueCat (achats integres)</h3>
+<p>Verify Google Play purchases and their validity (refunds) without a server on the games side.</p>
+<p>When it starts: No data is sent while the shop is closed: an empty API key means the shop is off.</p>
+<table><thead><tr><th>Data</th><th>Detail</th><th>Collected</th><th>Shared</th><th>Deletable</th></tr></thead><tbody>
+<tr><td>Device or other IDs</td><td>an app-user identifier generated at random on the device ($appUserID): no name, no e-mail, no phone number</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Financial information</td><td>Google Play receipts and purchase references, purchased items, transaction amount</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>In-app activity</td><td>recorded purchases and entitlements (proof that a purchase is still valid)</td><td>yes</td><td>yes</td><td>yes</td></tr>
+<tr><td>Device information</td><td>model, OS version, app version (purchase diagnostics)</td><td>yes</td><td>yes</td><td>yes</td></tr>
+</tbody></table>
+<p>Deletion: the in-app Delete my game data button (a fresh identifier is then created), or ask the publisher (deletion from the RevenueCat dashboard) ; Google Play keeps the legal receipt; the RevenueCat copy is deletable on request ; see above.<br>Retention: On RevenueCats side until the user is deleted; the game only keeps verified entitlements.. Encrypted in transit: yes.</p>
+<h3>expo-localization</h3>
+<p>Interface language (fr/en) and local time zone, used for the 7-day streak.</p>
+<p>When it starts: no network access</p>
+<table><thead><tr><th>Data</th><th>Detail</th><th>Collected</th><th>Shared</th><th>Deletable</th></tr></thead><tbody>
+<tr><td>No data collected</td><td>language and time zone are read on the device and used locally</td><td>no</td><td>no</td><td>no</td></tr>
+</tbody></table>
+<p>Deletion: nothing is collected.<br>Retention: local only. Encrypted in transit: no.</p>
+<h3>react-native-mmkv</h3>
+<p>Store the save on the device.</p>
+<p>When it starts: no network access</p>
+<table><thead><tr><th>Data</th><th>Detail</th><th>Collected</th><th>Shared</th><th>Deletable</th></tr></thead><tbody>
+<tr><td>No data collected</td><td>local storage, no network call</td><td>no</td><td>no</td><td>yes</td></tr>
+</tbody></table>
+<p>Deletion: the Delete my game data button, or uninstalling the app.<br>Retention: until the save is deleted or the app is uninstalled. Encrypted in transit: no.</p>
+<h3>expo-notifications</h3>
+<p>Local reminders (the mine keeps earning) scheduled on the device.</p>
+<p>When it starts: the notification permission is asked explicitly; no reminder without it.</p>
+<table><thead><tr><th>Data</th><th>Detail</th><th>Collected</th><th>Shared</th><th>Deletable</th></tr></thead><tbody>
+<tr><td>No data collected</td><td>purely local notifications: no remote push service, no server. The reminder is scheduled and fired on the device.</td><td>no</td><td>no</td><td>no</td></tr>
+</tbody></table>
+<p>Deletion: nothing is collected; uninstalling removes the scheduled reminders.<br>Retention: the reminder plan lives in the local save. Encrypted in transit: no.</p>
+<h2>3. Taking back control, deleting your data</h2><ol>
+<li>In the game: Settings → Delete my game data. Progression, settings, consent choice, tutorial and counters are wiped from the device; the game starts over with a brand-new anonymous purchase identifier.</li>
+<li>In Android: Settings → Google → Ads → Reset advertising ID. Personalized ads start from an empty base.</li>
+<li>With RevenueCat (purchases): write to the contact below describing the device; the publisher deletes the anonymous user from the dashboard. Google Play keeps the purchase receipt itself, as the law requires.</li>
+<li>Uninstalling the app removes the local storage.</li>
+</ol>
+<h2>4. Ads and purchases: what the code promises</h2>
+<p>These numbers are not marketing intent: they are constants in the code (src/engine/config.ts) and the tests enforce them.</p><ul>
+<li>4 rewarded max/day/player, 3 interstitials max/day — hard caps enforced in code, not in level design.</li>
+<li>No interstitial at all on day one (the first 24 hours are ad-free).</li>
+<li>The &quot;No ads&quot; purchase removes every ad, including the rewarded ones.</li>
+<li>Every paid reward also exists for free: the game stays fully playable without any purchase.</li>
+</ul>
+<h2>5. Contact</h2>
+<p>To have publisher-side data deleted (purchases, RevenueCat dashboard) or for any question about this page:</p>
+<p><code>contact-a-definir@example.com</code> — Contact address still to be set (placeholder) — see docs/04-conformite-play.md.</p>
+<footer>Generated page: scripts/compliance/gen_site.py from scripts/compliance/declaration.json — version 0.1.0 (com.tranchetleo.deepmineidle). Details live in the tranchetleo/deep-mine-idle-site repository, site/ folder.</footer>
+</body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité — Deep Mine Idle</title>
+<style>body{font-family:system-ui,sans-serif;max-width:46em;margin:2em auto;padding:0 1em;line-height:1.55;color:#1c1a17;background:#fbf7f0}h1{font-size:1.7em}h2{font-size:1.2em;margin-top:1.6em}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid #cfc4b0;padding:.45em .6em;vertical-align:top;text-align:left}th{background:#efe6d4}code{background:#efe6d4;padding:.1em .3em;border-radius:3px}a{color:#8a5a12}footer{margin-top:2em;font-size:.85em;opacity:.75}.tag{font-size:1.02em;opacity:.8;margin-top:-.4em}</style>
+</head>
+<body>
+<h1>Confidentialité — Deep Mine Idle</h1>
+<p class="tag">Jeu sans serveur, sans compte, sans e-mail.</p>
+<p>Deep Mine Idle tourne entièrement sur votre téléphone : aucun serveur à nous, aucun compte à créer, aucune donnée de partie ne nous est envoyée. Deux briques seulement communiquent avec l&#x27;extérieur — les publicités (Google AdMob) et les achats (RevenueCat) — et elles ne démarrent qu&#x27;avec votre accord : le jeu n&#x27;initialise même pas AdMob avant votre réponse au formulaire de confidentialité.</p>
+<p><a href="en/">Read this page in English</a></p>
+<h2>1. Ce que le jeu garde sur votre appareil</h2>
+<p>Tout ceci est la sauvegarde du jeu, dans le stockage privé de l&#x27;application. Rien ne part du téléphone.</p>
+<table><thead><tr><th>Ce qui est stocké</th><th>Où</th><th>Contenu</th></tr></thead><tbody>
+<tr><td>Progression complete du jeu</td><td>MMKV, cles `save` et `bak`, sur l&#x27;appareil</td><td>or, foreuses, strates, musee des fossiles, missions et serie de 7 jours, statistiques, compteurs de places pub du jour</td></tr>
+<tr><td>Reglages (volumes musique et effets)</td><td>MMKV, bloc `settings` du bloc de sauvegarde</td><td>deux gains entre 0 et 1, musique activee ou non</td></tr>
+<tr><td>Choix de consentement publicitaire</td><td>MMKV, bloc `consent` du bloc de sauvegarde</td><td>statut du formulaire UMP (accepte, refuse, indisponible), horodatage, drapeau de debug EEA</td></tr>
+<tr><td>Tutoriel, demande d&#x27;evaluation, notifications programmees</td><td>MMKV, blocs `meta` et `notifications`</td><td>etapes vues, date de la derniere demande d&#x27;avis, plans de notifications locales</td></tr>
+<tr><td>Notifications</td><td>programmees localement par expo-notifications</td><td>aucun service de push distant, aucun serveur : la notification est programmee sur l&#x27;appareil</td></tr>
+</tbody></table>
+<h2>2. Ce qui communique avec l&#x27;extérieur</h2>
+<p>Un seul paragraphe par SDK réellement présent dans l&#x27;application, avec ce qu&#x27;il collecte, pourquoi, et comment reprendre la main.</p>
+<h3>Google Mobile Ads (AdMob)</h3>
+<p>Afficher les publicites (recompensees et interstitielles) et le formulaire de consentement.</p>
+<p>Quand cela démarre : UMP : aucune initialisation du SDK et aucune impression avant la reponse du formulaire de consentement (#13).</p>
+<table><thead><tr><th>Donnée</th><th>Détail</th><th>Collectée</th><th>Partagée</th><th>Supprimable</th></tr></thead><tbody>
+<tr><td>Appareil ou autres ID</td><td>Advertising ID Android (AAID) et identifiants d&#x27;appareil. Le jeu ne collecte ni nom, ni e-mail, ni telephone, ni contact.</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Activite dans l&#x27;app</td><td>interactions avec les publicites : impression, clic, visionnage complet</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Position approximative</td><td>position approximee deduite de l&#x27;adresse IP par Google. Le jeu ne demande aucune permission de localisation et ne lit jamais la position precise.</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Informations sur l&#x27;appareil</td><td>modele, version d&#x27;Android, densite d&#x27;ecran, etat du reseau (pour choisir et rendre la publicite)</td><td>oui</td><td>oui</td><td>oui</td></tr>
+</tbody></table>
+<p>Suppression : reinitialiser l&#x27;Advertising ID dans les reglages Android, ou refuser le consentement ; ces donnees sont rattachees a l&#x27;identifiant publicitaire : meme levier ; le jeu n&#x27;en garde aucune copie ; conservation geree par Google ; conforme a la politique de conservation de Google.<br>Conservation : conservees cote Google selon sa politique ; le jeu ne copie aucune de ces donnees sur l&#x27;appareil. Chiffrement en transit : oui.</p>
+<h3>RevenueCat (achats integres)</h3>
+<p>Verifier les achats Google Play et leur validite (remboursements) sans serveur cote jeu.</p>
+<p>Quand cela démarre : Aucune donnee n&#x27;est envoyee tant que la boutique est fermee : cle API vide = boutique eteinte.</p>
+<table><thead><tr><th>Donnée</th><th>Détail</th><th>Collectée</th><th>Partagée</th><th>Supprimable</th></tr></thead><tbody>
+<tr><td>Appareil ou autres ID</td><td>identifiant d&#x27;utilisateur d&#x27;app genere au hasard sur l&#x27;appareil (`$appUserID`) : ni nom, ni e-mail, ni telephone</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Informations financieres</td><td>recus et references d&#x27;achat Google Play, articles achetes, montant de la transaction</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Activite dans l&#x27;app</td><td>achats enregistres et entitlements (preuve qu&#x27;un achat est toujours valide)</td><td>oui</td><td>oui</td><td>oui</td></tr>
+<tr><td>Informations sur l&#x27;appareil</td><td>modele, version du systeme, version de l&#x27;application (diagnostic des achats)</td><td>oui</td><td>oui</td><td>oui</td></tr>
+</tbody></table>
+<p>Suppression : bouton « supprimer mes donnees de jeu » de l&#x27;app (un identifiant neuf est alors cree), ou demande a l&#x27;editeur (suppression cote tableau de bord RevenueCat) ; Google Play conserve le recu legal ; la copie RevenueCat est supprimable sur demande ; voir ci-dessus.<br>Conservation : cote RevenueCat jusqu&#x27;a suppression de l&#x27;utilisateur ; le jeu ne garde que les entitlements verifies. Chiffrement en transit : oui.</p>
+<h3>expo-localization</h3>
+<p>Langue de l&#x27;interface (fr/en) et fuseau horaire local, pour la serie quotidienne.</p>
+<p>Quand cela démarre : aucun acces reseau</p>
+<table><thead><tr><th>Donnée</th><th>Détail</th><th>Collectée</th><th>Partagée</th><th>Supprimable</th></tr></thead><tbody>
+<tr><td>Aucune donnee envoyee</td><td>langue et fuseau lus sur l&#x27;appareil et utilises localement</td><td>non</td><td>non</td><td>non</td></tr>
+</tbody></table>
+<p>Suppression : rien n&#x27;est collecte.<br>Conservation : local uniquement. Chiffrement en transit : non.</p>
+<h3>react-native-mmkv</h3>
+<p>Stocker la sauvegarde sur l&#x27;appareil.</p>
+<p>Quand cela démarre : aucun acces reseau</p>
+<table><thead><tr><th>Donnée</th><th>Détail</th><th>Collectée</th><th>Partagée</th><th>Supprimable</th></tr></thead><tbody>
+<tr><td>Aucune donnee envoyee</td><td>stockage local, aucun appel reseau</td><td>non</td><td>non</td><td>oui</td></tr>
+</tbody></table>
+<p>Suppression : bouton « supprimer mes donnees de jeu », ou desinstallation de l&#x27;app.<br>Conservation : jusqu&#x27;a suppression de la partie ou desinstallation. Chiffrement en transit : non.</p>
+<h3>expo-notifications</h3>
+<p>Rappels locaux « le puits rapporte » programmes sur l&#x27;appareil.</p>
+<p>Quand cela démarre : Permission de notification demandee explicitement a l&#x27;utilisateur ; aucun rappel sans accord.</p>
+<table><thead><tr><th>Donnée</th><th>Détail</th><th>Collectée</th><th>Partagée</th><th>Supprimable</th></tr></thead><tbody>
+<tr><td>Aucune donnee envoyee</td><td>Notifications purely locales : aucun service de push distant, aucun serveur. Le rappel est programme et declenche sur l&#x27;appareil.</td><td>non</td><td>non</td><td>non</td></tr>
+</tbody></table>
+<p>Suppression : rien n&#x27;est collecte ; desinstaller l&#x27;app supprime les rappels programmes.<br>Conservation : le plan de rappel est dans la sauvegarde locale. Chiffrement en transit : non.</p>
+<h2>3. Reprendre la main, supprimer ses données</h2><ol>
+<li>Dans le jeu : Réglages → Supprimer mes données de jeu. Progression, réglages, choix de consentement, tutoriel et compteurs sont effacés de l&#x27;appareil ; la partie repart à zéro avec un identifiant d&#x27;achat anonyme tout neuf.</li>
+<li>Dans Android : Réglages → Google → Applications → Publicités → Réinitialiser le identifiant publicitaire. Les publicités personnalisées repartent d&#x27;une base vide.</li>
+<li>Chez RevenueCat (achats) : envoyez un message au contact ci-dessous en décrivant l&#x27;appareil ; l&#x27;éditeur supprime l&#x27;utilisateur anonyme de son tableau de bord. Google Play conserve de son côté le reçu d&#x27;achat, obligation légale.</li>
+<li>Désinstaller l&#x27;application supprime le stockage local.</li>
+</ol>
+<h2>4. Publicités et achats : ce que le code promet</h2>
+<p>Ces chiffres ne sont pas une intention marketing : ils sont écrits dans le code (src/engine/config.ts) et vérifiés par les tests.</p><ul>
+<li>Maximum 4 publicités récompensées et 3 interstitielles par jour et par joueur : plafonds écrits dans le code, pas dans le design.</li>
+<li>Aucune publicité interstitielle le premier jour : les 24 premières heures sont sans pub forcée.</li>
+<li>L&#x27;achat « Sans pub » supprime toutes les publicités, y compris les boutons récompensés.</li>
+<li>Chaque récompense payante existe aussi gratuitement : le jeu reste entièrement jouable sans achat.</li>
+</ul>
+<h2>5. Contact</h2>
+<p>Pour supprimer des données côté éditeur (achats, tableau de bord RevenueCat) ou toute question sur cette page :</p>
+<p><code>contact-a-definir@example.com</code> — Adresse de contact encore à renseigner (placeholder) — voir docs/04-conformite-play.md.</p>
+<footer>Page générée par scripts/compliance/gen_site.py depuis scripts/compliance/declaration.json — version 0.1.0 (com.tranchetleo.deepmineidle). Les mesures et le détail sont dans le dépôt tranchetleo/deep-mine-idle-site, dossier site/.</footer>
+</body></html>
